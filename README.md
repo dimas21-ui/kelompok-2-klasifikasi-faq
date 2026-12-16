@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Sistem Klasifikasi FAQ dan Pengarahan Layanan Akademik
 
 **Kelompok 2**
@@ -185,3 +186,5 @@ Proyek ini dikembangkan sebagai bagian dari tugas proyek Sprint 1 dengan fokus p
 
 **Repository GitHub:**  
 https://github.com/dimas21-ui/kelompok-2-klasifikasi-faq
+=======
+>>>>>>> bd89d791f3579fa5c8149127e639be8915c4bda8
