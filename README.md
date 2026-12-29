@@ -1,190 +1,164 @@
-<<<<<<< HEAD
-# Sistem Klasifikasi FAQ dan Pengarahan Layanan Akademik
 
-**Kelompok 2**
+# Klasifikasi FAQ dan Pengarahan Layanan Akademik
 
-## 1. Deskripsi Proyek
+Aplikasi berbasis AI untuk membantu mengklasifikasikan pertanyaan dan keluhan mahasiswa serta memberikan rekomendasi awal unit layanan akademik yang sesuai.
 
-Sistem Klasifikasi FAQ dan Pengarahan Layanan Akademik merupakan aplikasi berbasis Python yang digunakan untuk membantu mengklasifikasikan pertanyaan atau keluhan mahasiswa terkait layanan akademik.
+Proyek ini dikembangkan oleh Kelompok 2 sebagai bagian dari tugas Sprint pengembangan sistem.
 
-Sistem memanfaatkan teknologi AI Gemini API untuk menganalisis pertanyaan mahasiswa dan menghasilkan informasi berupa topik layanan, kebutuhan utama, kelengkapan informasi, serta unit tujuan.
+## Tujuan Proyek
 
-Hasil klasifikasi diharapkan dapat membantu proses identifikasi kebutuhan mahasiswa agar lebih terarah.
+Membantu proses identifikasi kebutuhan mahasiswa berdasarkan pertanyaan atau keluhan yang disampaikan, sehingga informasi dapat diarahkan ke layanan akademik yang relevan.
 
-## 2. Tujuan Proyek
+## Fitur Aplikasi
 
-Tujuan pengembangan sistem ini adalah:
+### Sprint 1 – Modul Inti
+- Analisis pertanyaan dan keluhan mahasiswa menggunakan Gemini AI.
+- Identifikasi topik layanan.
+- Identifikasi kebutuhan utama mahasiswa.
+- Pemeriksaan kelengkapan informasi.
+- Rekomendasi unit tujuan layanan.
+- Keluaran analisis dalam format JSON.
+- Pengujian melalui Command Line Interface (CLI).
 
-- Mengidentifikasi topik pertanyaan atau keluhan mahasiswa.
-- Menentukan kebutuhan utama mahasiswa.
-- Menilai kelengkapan informasi yang diberikan.
-- Membantu menentukan unit layanan akademik yang sesuai.
-- Menghasilkan keluaran dalam format JSON agar mudah digunakan oleh modul lain.
+### Sprint 2 – Antarmuka Pengguna
+- Antarmuka berbasis Streamlit.
+- Kolom input pertanyaan atau keluhan mahasiswa.
+- Tombol Arahkan Layanan untuk memulai analisis.
+- Tombol contoh pertanyaan.
+- Tampilan hasil analisis dalam format yang mudah dibaca.
+- Tampilan hasil JSON untuk kebutuhan pemeriksaan.
+- Indikator proses analisis.
+- Penanganan input kosong dan kegagalan analisis.
 
-## 3. Teknologi yang Digunakan
+## Teknologi yang Digunakan
 
-- **Python** – Bahasa pemrograman utama.
-- **Google Gemini API** – Membantu proses analisis dan klasifikasi pertanyaan.
-- **Google Gen AI SDK** – Menghubungkan program dengan layanan Gemini.
-- **Python Dotenv** – Mengelola konfigurasi API Key melalui file `.env`.
-- **JSON** – Format keluaran hasil klasifikasi.
+- Python
+- Google Gemini API
+- Streamlit
+- python-dotenv
+- Git dan GitHub
 
-## 4. Struktur Proyek
+## Struktur Proyek
 
 ```text
 kelompok-2-klasifikasi-faq/
-│
-├── .env
-├── .env.example
-├── .gitignore
-├── README.md
 ├── core.py
 ├── main.py
+├── app.py
 ├── requirements.txt
-│
-├── tests/
-│   ├── U1_Normal.json
-│   ├── U2_Parsial.json
-│   └── U3_Ekstrem.json
-│
-└── .venv/
+├── README.md
+├── .gitignore
+├── .env.example
+└── .env
 ```
 
-**Keterangan:**
-
-- `core.py` : Modul inti untuk melakukan analisis dan klasifikasi tiket.
-- `main.py` : File utama aplikasi.
-- `.env` : Menyimpan API Key Gemini secara lokal.
+Keterangan:
+- `core.py` : Modul inti untuk analisis pertanyaan mahasiswa.
+- `main.py` : File utama pendukung sistem.
+- `app.py` : Antarmuka pengguna berbasis Streamlit.
+- `requirements.txt` : Daftar dependensi Python.
 - `.env.example` : Contoh konfigurasi API Key.
-- `.gitignore` : Mengatur file yang tidak boleh masuk ke Git.
-- `requirements.txt` : Daftar pustaka Python yang dibutuhkan.
-- `tests/` : Menyimpan data pengujian U1, U2, dan U3.
-- `.venv/` : Lingkungan virtual Python.
+- `.env` : Konfigurasi API Key pribadi yang disimpan secara lokal dan tidak diunggah ke GitHub.
 
-## 5. Persiapan dan Instalasi
+## Persyaratan
 
-Pastikan Python sudah terinstal pada komputer.
+- Python 3.10 atau versi yang sesuai dengan dependensi proyek.
+- API Key Google Gemini.
+- Koneksi internet.
+- Git.
+- Visual Studio Code (disarankan).
 
-### Langkah 1 – Clone Repository
+## Instalasi
 
+Clone repository:
+
+```bash
 git clone https://github.com/dimas21-ui/kelompok-2-klasifikasi-faq.git
-Masuk ke folder proyek:
 cd kelompok-2-klasifikasi-faq
+```
 
-### Langkah 2 – Membuat Virtual Environment
+Buat virtual environment:
 
 ```bash
 py -m venv .venv
 ```
 
-Aktifkan virtual environment:
+Aktifkan virtual environment pada Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Jika aktivasi diblokir oleh PowerShell, jalankan:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
-```
-
-Kemudian aktifkan kembali virtual environment.
-
-### Langkah 3 – Instalasi Dependencies
+Instal dependensi:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Langkah 4 – Konfigurasi API Key
+## Konfigurasi API Key
 
-Buat file bernama `.env` di folder utama proyek.
-
-Isi file `.env` dengan konfigurasi berikut:
+Buat file `.env` pada direktori utama proyek dengan isi:
 
 ```env
-GEMINI_API_KEY=masukkan_api_key_milik_anda
+GEMINI_API_KEY=API_KEY_GEMINI_KAMU
 ```
 
-Ganti nilai tersebut dengan API Key Gemini milik masing-masing anggota.
+Ganti nilai tersebut dengan API Key pribadi yang valid.
 
-**Penting:** Jangan membagikan API Key dan jangan mengunggah file `.env` ke GitHub.
+Jangan mengunggah file `.env` ke repository GitHub atau membagikan API Key kepada pihak lain.
 
-## 6. Menjalankan Program
+## Cara Menjalankan Aplikasi
 
-Pastikan virtual environment sudah aktif dan API Key sudah dikonfigurasi.
-
-Jalankan perintah:
+Jalankan antarmuka Streamlit:
 
 ```bash
-python core.py
+streamlit run app.py
 ```
 
-Program akan meminta pengguna memasukkan pertanyaan atau keluhan mahasiswa melalui terminal.
+Aplikasi dapat diakses melalui browser pada alamat:
 
-Setelah pertanyaan dimasukkan, sistem akan melakukan analisis dan menampilkan hasil klasifikasi dalam format JSON.
+```text
+http://localhost:8501
+```
 
-## 7. Format Hasil Klasifikasi
+## Cara Penggunaan
 
-Sistem menghasilkan empat informasi utama:
+1. Buka aplikasi melalui browser.
+2. Masukkan pertanyaan atau keluhan mahasiswa.
+3. Klik tombol Arahkan Layanan.
+4. Tunggu proses analisis AI.
+5. Periksa topik layanan, kebutuhan utama, kelengkapan informasi, dan unit tujuan.
+6. Gunakan hasil analisis sebagai rekomendasi awal untuk proses verifikasi layanan.
 
-| Field | Keterangan |
-|---|---|
-| `topik_layanan` | Topik layanan akademik yang dibahas. |
-| `kebutuhan_utama` | Kebutuhan atau tujuan utama mahasiswa. |
-| `kelengkapan_informasi` | Keterangan mengenai kelengkapan informasi. |
-| `unit_tujuan` | Unit layanan yang menjadi tujuan pengarahan. |
+## Format Hasil Analisis
 
-Contoh struktur keluaran:
+Sistem menghasilkan informasi dengan struktur berikut:
 
 ```json
 {
-    "topik_layanan": "Kendala Sistem KRS",
-    "kebutuhan_utama": "Mengetahui penyebab mata kuliah tidak muncul pada KRS",
-    "kelengkapan_informasi": "Informasi belum lengkap",
-    "unit_tujuan": "Belum dapat ditentukan"
+  "topik_layanan": "",
+  "kebutuhan_utama": "",
+  "kelengkapan_informasi": "",
+  "unit_tujuan": ""
 }
 ```
 
-*Contoh di atas merupakan ilustrasi format keluaran.*
+Hasil analisis merupakan rekomendasi awal dan tetap memerlukan verifikasi staf akademik.
 
-## 8. Pengujian Sistem
+## Pengujian
 
-Pengujian dilakukan menggunakan tiga skenario:
+Pengujian Sprint 1 dilakukan melalui CLI menggunakan skenario:
+- U1 – Normal
+- U2 – Parsial
+- U3 – Ekstrem
 
-| Kode | Jenis Pengujian | Input |
-|---|---|---|
-| U1 | Normal | Mata kuliah tidak muncul pada sistem KRS. |
-| U2 | Parsial | Saya ingin mengajukan cuti kuliah semester depan karena keperluan keluarga. |
-| U3 | Ekstrem | KRS. |
+Pengujian Sprint 2 dilakukan melalui antarmuka Streamlit, termasuk pengujian input kosong, proses analisis, dan tampilan hasil.
 
-Pengujian dilakukan melalui terminal dengan menjalankan `python core.py`.
+## Repository
 
-Hasil pengujian digunakan untuk memastikan sistem dapat menerima berbagai bentuk pertanyaan dan menghasilkan keluaran JSON sesuai kontrak fungsi.
-
-## 9. Keamanan dan Pengelolaan Git
-
-Untuk menjaga keamanan konfigurasi, file berikut tidak boleh diunggah ke repository:
-
-- `.env`
-- `.venv/`
-- `__pycache__/`
-- File Python hasil kompilasi `*.pyc`
-
-File `.env.example` tetap disediakan sebagai contoh konfigurasi bagi anggota kelompok.
-
-Setiap anggota kelompok menggunakan API Key masing-masing dan melakukan `git pull` untuk mendapatkan pembaruan repository.
-
-## 10. Tim Pengembang
-
-**Kelompok 2**
-
-Proyek ini dikembangkan sebagai bagian dari tugas proyek Sprint 1 dengan fokus pada pembangunan modul inti klasifikasi FAQ dan pengarahan layanan akademik.
-
----
-
-**Repository GitHub:**  
+GitHub:
 https://github.com/dimas21-ui/kelompok-2-klasifikasi-faq
-=======
->>>>>>> bd89d791f3579fa5c8149127e639be8915c4bda8
+
+## Tim Pengembang
+
+Kelompok 2 – Proyek Klasifikasi FAQ dan Pengarahan Layanan Akademik
